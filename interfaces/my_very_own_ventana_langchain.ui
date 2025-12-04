@@ -1,0 +1,739 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>lanchain_window</class>
+ <widget class="QDialog" name="lanchain_window">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>634</width>
+    <height>616</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Dialog</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* ====================== QDialog principal ====================== */
+QDialog {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                                stop:0 #fdf4ff, stop:1 #f4faff);   /* rosa muy suave → celeste muy suave */
+    border-radius: 24px;
+}
+
+/* ====================== Frames (nunca negros) ====================== */
+QFrame {
+    background: rgba(255, 255, 255, 0.92);           /* blanco casi puro con ligera transparencia */
+    border-radius: 20px;
+    border: 1px solid rgba(200, 220, 255, 0.5);
+}
+
+/* Sidebar específico */
+QFrame#frame_lateral {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                                stop:0 #e6f0ff, stop:1 #f0e6ff);   /* azul pastel → lila pastel */
+    border-radius: 20px;
+    border: 1px solid rgba(180, 200, 255, 0.6);
+}
+
+/* ====================== Botones normales del sidebar ====================== */
+QPushButton {
+    background: transparent;
+    border: 2px solid ;
+    border-radius: 16px;
+    color: #3a4a7f;
+    font-weight: 500;
+}
+
+QPushButton:hover {
+    background: rgba(150, 190, 255, 0.3);
+    border: 2px solid rgba(120, 160, 255, 0.6);
+	border-radius: 16px;
+    color: #2a3a70;
+}
+
+/* ====================== Botones destacados (sin forzar tamaño) ====================== */
+QPushButton#btn_volver {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #a0d8ff, stop:1 #d8a0ff);   /* azul vibrante → lila vibrante */
+    border: 2px solid #80b8ff;
+    color: #1e2f66;
+    font-weight: 700;
+    border-radius: 18px;
+}
+
+QPushButton#btn_volver:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #80c8ff, stop:1 #c880ff);
+    border: 2px solid #60a0ff;
+    box-shadow: 0 10px 25px rgba(120, 160, 255, 0.4);
+	border-radius: 18px;
+}
+
+QPushButton#btn_menu {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #ff9ede, stop:1 #de9eff);   /* rosa vibrante → violeta vibrante */
+    border: 2px solid #ff78c8;
+    color: #4a103a;
+    font-weight: 700;
+    border-radius: 18px;
+}
+
+QPushButton#btn_menu:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #ff78d0, stop:1 #c878ff);
+    border: 2px solid #ff50b8;
+    box-shadow: 0 12px 30px rgba(255, 100, 180, 0.45);
+	border-radius: 18px;
+}
+
+
+QPushButton#btn_volver, 
+QPushButton#btn_menu,
+QPushButton {
+    border: 2px solid transparent;      /* ← esta línea es la clave */
+    background-clip: padding-box;        /* ← y esta también */
+    outline: none;
+}
+
+/* ====================== Cajas de texto y controles – 100 % legibles ====================== */
+QLabel, QLineEdit, QTextEdit, QSpinBox, QDoubleSpinBox, QComboBox {
+    background: white;
+    color: #2c2c54;
+    border: 2px solid rgba(180, 200, 255, 0.6);
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 14px;
+    selection-background-color: #c0d8ff;
+}
+
+QLineEdit:focus, QTextEdit:focus, QSpinBox:focus, QComboBox:focus {
+    border: 2px solid #80b0ff;
+    background: #fdffff;
+}
+
+/* ====================== Título de sección – el que pediste ====================== */
+QLabel#titulo_seccion {
+    font-family: &quot;Segoe UI Variable&quot;, &quot;Inter&quot;, system-ui, sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #2a3d88;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #d0e8ff, stop:1 #f0d8ff);
+    border-left: 6px solid #80a8ff;
+    border-radius: 0 16px 16px 0;
+    padding: 14px 20px;
+    margin: 24px 0 16px 0;
+}
+
+/* ====================== TÍTULO PRINCIPAL ULTRA LLAMATIVO ====================== */
+QLabel#titulo_principal,
+QLabel#titulo_principal {
+    /* Texto principal */
+    font-family: &quot;Segoe UI Variable&quot;, &quot;Montserrat&quot;, &quot;Poppins&quot;, system-ui, sans-serif;
+    font-size: 36px;                 /* ¡Grande y poderoso! */
+    font-weight: 900;
+    color: white;
+    
+    /* Degradado neón que explota */
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                stop:0 #ff00c8, 
+                                stop:0.3 #ff4da6,
+                                stop:0.5 #ff8c00,
+                                stop:0.7 #ffd000,
+                                stop:1 #a0ff00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    
+    /* Brillo exterior intenso */
+    text-shadow: 
+        0 0 10px rgba(255, 80, 200, 0.9),
+        0 0 20px rgba(255, 100, 180, 0.8),
+        0 0 40px rgba(255, 120, 160, 0.7),
+        0 0 80px rgba(255, 140, 140, 0.6);
+    
+    /* Contorno neón */
+    -webkit-text-stroke: 2px rgba(255, 50, 150, 0.8);
+    
+    /* Fondo con efecto glass oscuro (para que resalte más) */
+    background-color: rgba(10, 10, 30, 0.85);
+    border-radius: 24px;
+    padding: 24px 40px;
+    margin: 20px 40px;
+    
+    /* Sombra flotante */
+    box-shadow: 
+        0 20px 40px rgba(255, 50, 150, 0.4),
+        0 0 100px rgba(255, 100, 200, 0.3),
+        inset 0 0 30px rgba(255, 255, 255, 0.1);
+    
+    /* Centrado perfecto */
+    qproperty-alignment: AlignCenter;
+    
+    /* Bordes con brillo */
+    border: 3px solid;
+    border-image: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                                  stop:0 #ff0080, 
+                                  stop:0.5 #ff8000, 
+                                  stop:1 #ffff00) 1;
+}
+
+/* Versión aún más loca: animación de brillo pulsante (opcional) */
+QLabel#titulo_principal {
+    animation: neonPulse 3s ease-in-out infinite alternate;
+}
+
+@keyframes neonPulse {
+    from {
+        text-shadow: 
+            0 0 10px rgba(255, 80, 200, 0.9),
+            0 0 20px rgba(255, 100, 180, 0.8),
+            0 0 40px rgba(255, 120, 160, 0.7),
+            0 0 80px rgba(255, 140, 140, 0.6);
+    }
+    to {
+        text-shadow: 
+            0 0 20px rgba(255, 50, 200, 1),
+            0 0 40px rgba(255, 80, 220, 0.9),
+            0 0 80px rgba(255, 100, 240, 0.8),
+            0 0 120px rgba(255, 120, 255, 0.7);
+    }
+}</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QFrame" name="frame_superior">
+     <layout class="QHBoxLayout" name="horizontalLayout">
+      <item>
+       <widget class="QLabel" name="titulo_principal">
+        <property name="text">
+         <string>LangChain</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QFrame" name="frame_central">
+     <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="0,9">
+      <item>
+       <widget class="QFrame" name="frame_lateral">
+        <property name="minimumSize">
+         <size>
+          <width>200</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>0</width>
+          <height>16777215</height>
+         </size>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_2">
+         <item>
+          <widget class="QLabel" name="label">
+           <property name="text">
+            <string>Menu</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_l1">
+           <property name="text">
+            <string>LangChain 1</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_l2">
+           <property name="text">
+            <string>LangChain 2</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_l3">
+           <property name="text">
+            <string>LangChain 3</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_l4">
+           <property name="text">
+            <string>LangChain 4</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_l5">
+           <property name="text">
+            <string>LangChain 5</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_l6">
+           <property name="text">
+            <string>LangChain 6</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_l7">
+           <property name="text">
+            <string>LangChain 7</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_l8">
+           <property name="text">
+            <string>LangChain 8</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="verticalSpacer">
+           <!-- <property name="orientation">
+            <enum>Qt::Orientation::Vertical</enum>
+           </property> -->
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>20</width>
+             <height>40</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_volver">
+           <property name="styleSheet">
+            <string notr="true"/>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+           <property name="icon">
+            <iconset>
+             <normaloff>../../../../volver.png</normaloff>../../../../volver.png</iconset>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>26</width>
+             <height>26</height>
+            </size>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QFrame" name="frame_paginas">
+        <layout class="QVBoxLayout" name="verticalLayout_3">
+         <property name="spacing">
+          <number>0</number>
+         </property>
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <item>
+          <widget class="QStackedWidget" name="stackedWidget">
+           <widget class="QWidget" name="page_l1">
+            <layout class="QVBoxLayout" name="verticalLayout_4">
+             <item>
+              <widget class="QLabel" name="titulo_seccion">
+               <property name="font">
+                <font>
+                 <family>Segoe UI Variable</family>
+                 <pointsize>-1</pointsize>
+                 <italic>false</italic>
+                 <bold>true</bold>
+                 <kerning>true</kerning>
+                </font>
+               </property>
+               <property name="styleSheet">
+                <string notr="true"/>
+               </property>
+               <property name="text">
+                <string>Programa de LangChain 1</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="le_l1_contexto">
+               <property name="placeholderText">
+                <string>Escriba el contexto aquí</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="le_l1_tema">
+               <property name="placeholderText">
+                <string>Escriba el tema aquí</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_procesar_l1">
+               <property name="text">
+                <string>Procesar con Groq</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QTextEdit" name="text_edit_l1">
+               <property name="styleSheet">
+                <string notr="true">color: black;</string>
+               </property>
+               <property name="placeholderText">
+                <string>Pensando...</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+           <widget class="QWidget" name="page_l8">
+            <layout class="QVBoxLayout" name="verticalLayout_11">
+             <item>
+              <widget class="QLabel" name="titulo_seccion_8">
+               <property name="text">
+                <string>Programa de LangChain 8</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="le_archivo_l8">
+               <property name="readOnly">
+                <bool>true</bool>
+               </property>
+               <property name="placeholderText">
+                <string>Ningún archivo seleccionado 🚫</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_se_archivo_l8">
+               <property name="text">
+                <string>Seleccionar archivo ⬇️</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QTextEdit" name="te_texto_l8">
+               <property name="styleSheet">
+                <string notr="true">color:black;</string>
+               </property>
+               <property name="placeholderText">
+                <string>Antes de preguntarme cualquier cosa, asegurate de haber subido un archivo 🤓 </string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_procesar_l8">
+               <property name="text">
+                <string>Procesar con Groq</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QTextEdit" name="te_resultado_l8">
+               <property name="styleSheet">
+                <string notr="true">color:black;</string>
+               </property>
+               <property name="placeholderText">
+                <string>Pensando...</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+           <widget class="QWidget" name="page_l7">
+            <layout class="QVBoxLayout" name="verticalLayout_10">
+             <item>
+              <widget class="QLabel" name="titulo_seccion_7">
+               <property name="text">
+                <string>Programa de LangChain 7</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QTextEdit" name="te_texto_l7">
+               <property name="styleSheet">
+                <string notr="true">color:black;</string>
+               </property>
+               <property name="placeholderText">
+                <string>¿Otra vez tú aquí?, ¿Qué necesitas? 😮‍💨🫴</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_procesar_l7">
+               <property name="text">
+                <string>Procesar con Groq</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QTextEdit" name="te_resultado_l7">
+               <property name="styleSheet">
+                <string notr="true">color:black;</string>
+               </property>
+               <property name="placeholderText">
+                <string>Pensando...</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+           <widget class="QWidget" name="page_l6">
+            <layout class="QVBoxLayout" name="verticalLayout_9">
+             <item>
+              <widget class="QLabel" name="titulo_seccion_6">
+               <property name="text">
+                <string>Programa de LangChain 6</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QTextEdit" name="te_texto_l6">
+               <property name="styleSheet">
+                <string notr="true">color:black;</string>
+               </property>
+               <property name="placeholderText">
+                <string>¿Qué hay de nuevo viejo? 🐰🥕</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_procesar_l6">
+               <property name="text">
+                <string>Procesar con Groq</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QTextEdit" name="te_resultado_l6">
+               <property name="styleSheet">
+                <string notr="true">color:black;</string>
+               </property>
+               <property name="placeholderText">
+                <string>Pensando...</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+           <widget class="QWidget" name="page_l4">
+            <layout class="QVBoxLayout" name="verticalLayout_6">
+             <item>
+              <widget class="QLabel" name="titulo_seccion_4">
+               <property name="text">
+                <string>Programa de LangChain 4</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QTextEdit" name="te_texto_l4">
+               <property name="styleSheet">
+                <string notr="true">color:black;</string>
+               </property>
+               <property name="placeholderText">
+                <string>¿En qué estás pensando? 🤔</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="le_instrucciones_l4">
+               <property name="placeholderText">
+                <string>¿Qué deseas que haga con esa idea? 🫩</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_procesar_l4">
+               <property name="text">
+                <string>Procesar con Groq</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QTextEdit" name="te_resultado_l4">
+               <property name="styleSheet">
+                <string notr="true">color:black;</string>
+               </property>
+               <property name="placeholderText">
+                <string>Pensando...</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+           <widget class="QWidget" name="page_l2">
+            <layout class="QVBoxLayout" name="verticalLayout_7">
+             <item>
+              <widget class="QLabel" name="titulo_seccion_2">
+               <property name="text">
+                <string>Programa de LangChain 2</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QTextEdit" name="te_texto_l2">
+               <property name="styleSheet">
+                <string notr="true">color:black;</string>
+               </property>
+               <property name="placeholderText">
+                <string>¿Tienes alguna idea que desees compartir? 😲</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="le_idioma_l2">
+               <property name="placeholderText">
+                <string>¿Qué debería hacer con tu idea? 😮‍💨</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_procesar_l2">
+               <property name="text">
+                <string>Procesar con Groq</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QTextEdit" name="te_resultado_l2">
+               <property name="styleSheet">
+                <string notr="true">color:black;</string>
+               </property>
+               <property name="placeholderText">
+                <string>Pensando...</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+           <widget class="QWidget" name="page_l5">
+            <layout class="QVBoxLayout" name="verticalLayout_8">
+             <item>
+              <widget class="QLabel" name="titulo_seccion_5">
+               <property name="text">
+                <string>Programa de LangChain 5</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QTextEdit" name="te_texto_l5">
+               <property name="styleSheet">
+                <string notr="true">color:black;</string>
+               </property>
+               <property name="placeholderText">
+                <string>Dame un contexto 😵‍💫</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="le_instruccion1_l5">
+               <property name="placeholderText">
+                <string>¿Qué debería hacer primero? 🥴</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="le_instruccion2_l5">
+               <property name="placeholderText">
+                <string>¿Cuál es el siguiente paso? 😱</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_procesar_l5">
+               <property name="text">
+                <string>Procesar con Groq</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QTextEdit" name="te_resultado_l5">
+               <property name="styleSheet">
+                <string notr="true">color:black;</string>
+               </property>
+               <property name="placeholderText">
+                <string>Pensando...</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+           <widget class="QWidget" name="page_l3">
+            <layout class="QVBoxLayout" name="verticalLayout_5">
+             <item>
+              <widget class="QLabel" name="titulo_seccion_3">
+               <property name="text">
+                <string>Programa de LangChain 3</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QTextEdit" name="te_texto_l3">
+               <property name="styleSheet">
+                <string notr="true">color:black;</string>
+               </property>
+               <property name="placeholderText">
+                <string>Hola!, ¿qué tienes en mente? 😬</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="le_idioma_l3">
+               <property name="placeholderText">
+                <string>¿Qué hago con tus ideas? 🤧</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btn_procesar_l3">
+               <property name="text">
+                <string>Procesar con Groq</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QTextEdit" name="te_resultado_l3">
+               <property name="styleSheet">
+                <string notr="true">color:black;</string>
+               </property>
+               <property name="placeholderText">
+                <string>Pensando...</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
